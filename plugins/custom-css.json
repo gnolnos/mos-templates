@@ -1,0 +1,18 @@
+{
+  "name": "Custom WebUI CSS",
+  "description": "Inject your own CSS into the MOS WebUI: a global sheet plus separate sheets for the dark and light themes, and an assets folder served from the flash drive. Ships ported glass themes (red, purple, blue, green).",
+  "category": [
+    "System",
+    "Utilities"
+  ],
+  "repository": "https://github.com/gnolnos/mos-custom-css",
+  "architecture": [
+    "amd64",
+    "arm64"
+  ],
+  "driver": false,
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/custom-css.svg",
+  "author": "gnolnos",
+  "homepage": "https://github.com/gnolnos/mos-custom-css",
+  "support": "https://github.com/gnolnos/mos-custom-css/issues"
+}
