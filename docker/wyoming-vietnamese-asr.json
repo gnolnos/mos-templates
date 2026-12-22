@@ -1,0 +1,120 @@
+{
+  "name": "Wyoming Vietnamese ASR",
+  "repo": "gnolnos/wyoming-vietnamese-asr:latest",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "web_ui_url": "http://[IP]:[PORT:8090]/docs",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/wyoming-vietnamese-asr.png",
+  "category": [
+    "MediaApp",
+    "Tools"
+  ],
+  "project": "https://github.com/gnolnos/Wyoming-Vietnamese-ASR",
+  "support": "https://github.com/gnolnos/Wyoming-Vietnamese-ASR/issues",
+  "description": "Vietnamese speech-to-text (ASR) server for Home Assistant and custom agents. MODE selects fastapi, wyoming, or both: Wyoming protocol on 10400 for Rhasspy/Home Assistant STT, OpenAI-compatible FastAPI endpoint on 8090.",
+  "paths": [
+    {
+      "name": "Model path",
+      "mode": "rw",
+      "host": "/mnt/appdata/appdata/vietnamese-asr",
+      "container": "/app/model"
+    }
+  ],
+  "ports": [
+    {
+      "name": "FastAPI",
+      "protocol": "tcp",
+      "host": "8090",
+      "container": "8090"
+    },
+    {
+      "name": "Wyoming",
+      "protocol": "tcp",
+      "host": "10400",
+      "container": "10400"
+    }
+  ],
+  "variables": [
+    {
+      "name": "Run mode",
+      "key": "MODE",
+      "value": "both",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Model ID",
+      "key": "HF_MODEL_ID",
+      "value": "hynt/Zipformer-30M-RNNT-6000h",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "HF token",
+      "key": "HF_TOKEN",
+      "value": null,
+      "required": false,
+      "mask": true
+    },
+    {
+      "name": "Provider",
+      "key": "PROVIDER",
+      "value": "cpu",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Use INT8",
+      "key": "USE_INT8",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Threads",
+      "key": "NUM_THREADS",
+      "value": "4",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "FastAPI port",
+      "key": "API_PORT",
+      "value": "8090",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Wyoming port",
+      "key": "SERVER_PORT",
+      "value": "10400",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "PUID",
+      "key": "PUID",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "PGID",
+      "key": "PGID",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Timezone",
+      "key": "TZ",
+      "value": null,
+      "required": false,
+      "mask": false
+    }
+  ],
+  "devices": []
+}

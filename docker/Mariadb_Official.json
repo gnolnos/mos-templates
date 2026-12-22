@@ -7,7 +7,7 @@
   "privileged": false,
   "extra_parameters": "--restart=unless-stopped",
   "web_ui_url": "",
-  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/mariadb-official.png",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/mariadb-official.png",
   "category": [
     "Database"
   ],

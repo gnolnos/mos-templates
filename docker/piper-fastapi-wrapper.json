@@ -1,0 +1,79 @@
+{
+  "name": "Piper FastAPI Wrapper",
+  "repo": "gnolnos/piper-fastapi-wrapper:latest",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "web_ui_url": "http://[IP]:[PORT:5002]/docs",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/piper-fastapi-wrapper.png",
+  "category": [
+    "Tools",
+    "Media"
+  ],
+  "project": "https://github.com/gnolnos/piper-fastapi-wrapper",
+  "support": "https://github.com/gnolnos/piper-fastapi-wrapper/issues",
+  "description": "A thin FastAPI HTTP wrapper around the Piper text-to-speech engine: point it at a Piper server (PIPER_HOST/PIPER_PORT), pick a VOICE, and turn text into speech over a simple HTTP API.",
+  "paths": [],
+  "ports": [
+    {
+      "name": "API",
+      "protocol": "tcp",
+      "host": "5002",
+      "container": "5002"
+    }
+  ],
+  "variables": [
+    {
+      "name": "Piper host",
+      "key": "PIPER_HOST",
+      "value": null,
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Piper port",
+      "key": "PIPER_PORT",
+      "value": "10200",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Voice",
+      "key": "VOICE",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Voices / languages",
+      "key": "VOICE_LANGUAGES",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "API port",
+      "key": "API_PORT",
+      "value": "5002",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "PUID",
+      "key": "PUID",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "PGID",
+      "key": "PGID",
+      "value": null,
+      "required": false,
+      "mask": false
+    }
+  ],
+  "devices": []
+}

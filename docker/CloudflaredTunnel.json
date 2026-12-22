@@ -7,7 +7,7 @@
   "privileged": false,
   "extra_parameters": "--user 65532:65532",
   "web_ui_url": "",
-  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/cloudflaredtunnel.png",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/cloudflaredtunnel.png",
   "category": [
     "Network",
     "Tunnel"

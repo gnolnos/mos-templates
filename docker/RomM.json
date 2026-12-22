@@ -1,0 +1,133 @@
+{
+  "name": "RomM",
+  "repo": "ghcr.io/rommapp/romm:latest",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "web_ui_url": "http://[IP]:[PORT:8080]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/romm.png",
+  "category": [
+    "Games",
+    "MediaApp"
+  ],
+  "project": "https://github.com/rommapp/romm",
+  "support": "https://github.com/rommapp/romm/issues",
+  "description": "RomM is a self-hosted, gaming-focused ROM manager and library with metadata scraping (IGDB, RetroAchievements, ScreenScraper) and artwork. Needs a MariaDB/MySQL database (DB_* variables) and your games mounted under /romm/library.",
+  "paths": [
+    {
+      "name": "Library",
+      "mode": "rw",
+      "host": "/mnt/appdata/games",
+      "container": "/romm/library"
+    },
+    {
+      "name": "Config",
+      "mode": "rw",
+      "host": "/mnt/appdata/appdata/romm/config",
+      "container": "/romm/config"
+    },
+    {
+      "name": "Resources",
+      "mode": "rw",
+      "host": "/mnt/appdata/appdata/romm/resources",
+      "container": "/romm/resources"
+    }
+  ],
+  "ports": [
+    {
+      "name": "WebUI",
+      "protocol": "tcp",
+      "host": "8080",
+      "container": "8080"
+    }
+  ],
+  "variables": [
+    {
+      "name": "DB host",
+      "key": "DB_HOST",
+      "value": "romm-db",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "DB port",
+      "key": "DB_PORT",
+      "value": "3306",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "DB name",
+      "key": "DB_NAME",
+      "value": "romm",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "DB user",
+      "key": "DB_USER",
+      "value": "romm",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "DB password",
+      "key": "DB_PASSWD",
+      "value": null,
+      "required": true,
+      "mask": true
+    },
+    {
+      "name": "WebUI secret",
+      "key": "ROMM_AUTH_SECRET_KEY",
+      "value": null,
+      "required": true,
+      "mask": true
+    },
+    {
+      "name": "IGDB client ID",
+      "key": "IGDB_CLIENT_ID",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "IGDB client secret",
+      "key": "IGDB_CLIENT_SECRET",
+      "value": null,
+      "required": false,
+      "mask": true
+    },
+    {
+      "name": "RetroAchievements key",
+      "key": "RETROACHIEVEMENTS_API_KEY",
+      "value": null,
+      "required": false,
+      "mask": true
+    },
+    {
+      "name": "Scan workers",
+      "key": "SCAN_WORKERS",
+      "value": "4",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "PUID",
+      "key": "PUID",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "PGID",
+      "key": "PGID",
+      "value": null,
+      "required": false,
+      "mask": false
+    }
+  ],
+  "devices": []
+}

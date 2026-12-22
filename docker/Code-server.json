@@ -7,7 +7,7 @@
   "privileged": false,
   "extra_parameters": "--restart=unless-stopped",
   "web_ui_url": "http://[IP]:[PORT:8443]",
-  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/code-server.png",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/code-server.png",
   "category": [
     "Development",
     "IDE"

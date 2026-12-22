@@ -7,7 +7,7 @@
   "privileged": false,
   "extra_parameters": "--restart=unless-stopped --user 65532:65532",
   "web_ui_url": "http://[IP]:[PORT:8989]",
-  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/unarr.png",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/unarr.png",
   "category": [
     "Media",
     "Tools"

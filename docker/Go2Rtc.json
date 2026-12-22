@@ -7,7 +7,7 @@
   "privileged": true,
   "extra_parameters": "--restart=unless-stopped",
   "web_ui_url": "http://[IP]:[PORT:1984]",
-  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/go2rtc.png",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/go2rtc.png",
   "category": [
     "Media",
     "Streaming"
