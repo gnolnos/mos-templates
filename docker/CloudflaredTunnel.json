@@ -1,0 +1,37 @@
+{
+  "name": "CloudflaredTunnel",
+  "repo": "cloudflare/cloudflared:latest",
+  "network": "host",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--user 65532:65532",
+  "web_ui_url": "",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/cloudflaredtunnel.png",
+  "category": [
+    "Network",
+    "Tunnel"
+  ],
+  "project": "https://github.com/cloudflare/cloudflared",
+  "support": "https://github.com/cloudflare/cloudflared/issues",
+  "description": "Cloudflare Tunnel (cloudflared) exposes local services to the public internet through Cloudflare without opening inbound ports; creates and manages a tunnel to Cloudflare's edge.",
+  "paths": [],
+  "ports": [],
+  "variables": [
+    {
+      "name": "Tunnel token",
+      "key": "TUNNEL_TOKEN",
+      "value": null,
+      "required": true,
+      "mask": true
+    },
+    {
+      "name": "Disable update check",
+      "key": "NO_AUTOUPDATE",
+      "value": null,
+      "required": false,
+      "mask": false
+    }
+  ],
+  "devices": []
+}

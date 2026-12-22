@@ -1,0 +1,54 @@
+{
+  "name": "Go2Rtc",
+  "repo": "alexxit/go2rtc:latest",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": true,
+  "extra_parameters": "--restart=unless-stopped",
+  "web_ui_url": "http://[IP]:[PORT:1984]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/go2rtc.png",
+  "category": [
+    "Media",
+    "Streaming"
+  ],
+  "project": "https://github.com/AlexxIT/go2rtc",
+  "support": "https://github.com/AlexxIT/go2rtc/issues",
+  "description": "Go2RTC is a self-hosted multi-camera streaming server that unifies RTSP/WebRTC/MP4 sources and exposes them over WebRTC for dashboards and NVRs.",
+  "paths": [
+    {
+      "name": "Config",
+      "mode": "rw",
+      "host": "/mnt/appdata/appdata/go2rtc/go2rtc.yaml",
+      "container": "/config/go2rtc.yaml"
+    }
+  ],
+  "ports": [
+    {
+      "name": "WebUI",
+      "protocol": "tcp",
+      "host": "1984",
+      "container": "1984"
+    },
+    {
+      "name": "RTSP",
+      "protocol": "tcp",
+      "host": "8554",
+      "container": "8554"
+    },
+    {
+      "name": "WebRTC TCP",
+      "protocol": "tcp",
+      "host": "8555",
+      "container": "8555"
+    },
+    {
+      "name": "WebRTC UDP",
+      "protocol": "udp",
+      "host": "8555",
+      "container": "8555"
+    }
+  ],
+  "variables": [],
+  "devices": []
+}

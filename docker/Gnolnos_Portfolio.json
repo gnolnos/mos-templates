@@ -1,0 +1,36 @@
+{
+  "name": "Gnolnos_Portfolio",
+  "repo": "gnolnos/my-portfolio:latest",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "web_ui_url": "http://[IP]:[PORT:80]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/gnolnos-portfolio.png",
+  "category": [
+    "Web",
+    "Personal"
+  ],
+  "project": "https://github.com/gnolnos",
+  "support": "https://github.com/gnolnos",
+  "description": "Personal portfolio website served by nginx, with app data (projects, links, media) injected from a mounted folder.",
+  "paths": [
+    {
+      "name": "Data path",
+      "mode": "rw",
+      "host": "/mnt/appdata/appdata/gnolnos-portfolio",
+      "container": "/usr/share/nginx/html/data"
+    }
+  ],
+  "ports": [
+    {
+      "name": "HTTP",
+      "protocol": "tcp",
+      "host": "80",
+      "container": "8159"
+    }
+  ],
+  "variables": [],
+  "devices": []
+}

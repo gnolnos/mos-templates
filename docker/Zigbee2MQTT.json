@@ -1,0 +1,77 @@
+{
+  "name": "Zigbee2MQTT",
+  "repo": "koenkk/zigbee2mqtt:latest",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "web_ui_url": "http://[IP]:[PORT:8080]/",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/zigbee2mqtt.png",
+  "category": [
+    "Smart-Home",
+    "IoT"
+  ],
+  "project": "https://github.com/Koenkk/zigbee2mqtt",
+  "support": "https://github.com/Koenkk/zigbee2mqtt/issues",
+  "description": "Zigbee2MQTT bridges your Zigbee devices to an MQTT broker, letting you control sensors/switches/plugs from Home Assistant and any MQTT client.",
+  "paths": [
+    {
+      "name": "App data",
+      "mode": "rw",
+      "host": "/mnt/appdata/appdata/zigbee2mqtt",
+      "container": "/app/data"
+    },
+    {
+      "name": "Udev",
+      "mode": "ro",
+      "host": "/run/udev",
+      "container": "/run/udev"
+    }
+  ],
+  "ports": [
+    {
+      "name": "Frontend",
+      "protocol": "tcp",
+      "host": "8080",
+      "container": "8080"
+    }
+  ],
+  "variables": [
+    {
+      "name": "Serial port",
+      "key": "ZIGBEE2MQTT_CONFIG_SERIAL_PORT",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "PUID",
+      "key": "PUID",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "PGID",
+      "key": "PGID",
+      "value": null,
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Timezone",
+      "key": "TZ",
+      "value": null,
+      "required": false,
+      "mask": false
+    }
+  ],
+  "devices": [
+    {
+      "name": "Zigbee stick",
+      "path": "/dev/ttyUSB0",
+      "container": "/dev/ttyUSB0"
+    }
+  ]
+}

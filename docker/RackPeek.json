@@ -1,0 +1,36 @@
+{
+  "name": "RackPeek",
+  "repo": "aptacode/rackpeek:latest",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--user 99:100",
+  "web_ui_url": "http://[IP]:[PORT:8080]/",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/rackpeek.png",
+  "category": [
+    "Monitoring",
+    "Tools"
+  ],
+  "project": "https://github.com/aptacode/rackpeek",
+  "support": "https://github.com/aptacode/rackpeek/issues",
+  "description": "RackPeek is a lightweight monitoring dashboard that visualises server/rack status from a simple config file on disk.",
+  "paths": [
+    {
+      "name": "Appdata",
+      "mode": "rw",
+      "host": "/mnt/appdata/appdata/rackpeek",
+      "container": "/app/config"
+    }
+  ],
+  "ports": [
+    {
+      "name": "WebUI",
+      "protocol": "tcp",
+      "host": "8080",
+      "container": "8080"
+    }
+  ],
+  "variables": [],
+  "devices": []
+}

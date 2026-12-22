@@ -1,0 +1,86 @@
+{
+  "name": "Adguard_Home_202",
+  "repo": "adguard/adguardhome:latest",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "web_ui_url": "http://[IP]:[PORT:3000]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/adguard-home.png",
+  "category": [
+    "Network",
+    "DNS"
+  ],
+  "project": "https://github.com/AdguardTeam/AdGuardHome",
+  "support": "https://github.com/AdguardTeam/AdGuardHome/issues",
+  "description": "AdGuard Home is a network-wide DNS sinkhole and ad-blocker you can control from a web dashboard; blocks ads and trackers for every device that uses it as its DNS server.",
+  "paths": [
+    {
+      "name": "Config",
+      "mode": "rw",
+      "host": "/mnt/appdata/appdata/adguard202/config",
+      "container": "/opt/adguardhome/conf"
+    },
+    {
+      "name": "Working dir",
+      "mode": "rw",
+      "host": "/mnt/appdata/appdata/adguard202/workingdir",
+      "container": "/opt/adguardhome/work"
+    }
+  ],
+  "ports": [
+    {
+      "name": "WebUI",
+      "protocol": "tcp",
+      "host": "3000",
+      "container": "3000"
+    },
+    {
+      "name": "DNS TCP",
+      "protocol": "tcp",
+      "host": "53",
+      "container": "53"
+    },
+    {
+      "name": "DNS UDP",
+      "protocol": "udp",
+      "host": "53",
+      "container": "53"
+    },
+    {
+      "name": "HTTP UI",
+      "protocol": "tcp",
+      "host": "80",
+      "container": "80"
+    },
+    {
+      "name": "DNS-over-HTTPS",
+      "protocol": "tcp",
+      "host": "443",
+      "container": "443"
+    },
+    {
+      "name": "DNS-over-QUIC",
+      "protocol": "udp",
+      "host": "5443",
+      "container": "5443"
+    },
+    {
+      "name": "DNS-over-TLS",
+      "protocol": "tcp",
+      "host": "853",
+      "container": "853"
+    }
+  ],
+  "variables": [
+    {
+      "name": "Timezone",
+      "key": "TZ",
+      "value": null,
+      "required": false,
+      "mask": false
+    }
+  ],
+  "devices": []
+}
