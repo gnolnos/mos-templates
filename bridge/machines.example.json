@@ -1,0 +1,20 @@
+{
+  "machines": {
+    "unraid-1": {
+      "paths": {
+        "appdata": "/mnt/appdata/appdata",
+        "media": "/mnt/user/data"
+      },
+      "networks": { "lan": "br0" },
+      "devices": {}
+    },
+    "mos-1": {
+      "paths": {
+        "appdata": "/mnt/appdata/appdata",
+        "media": "/mnt/remotes/data"
+      },
+      "networks": { "lan": "lan" },
+      "devices": { "zigbee": "/dev/ttyUSB0" }
+    }
+  }
+}
