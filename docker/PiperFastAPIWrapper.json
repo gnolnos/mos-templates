@@ -1,5 +1,5 @@
 {
-  "name": "Piper FastAPI Wrapper",
+  "name": "PiperFastAPIWrapper",
   "repo": "gnolnos/piper-fastapi-wrapper:latest",
   "network": "bridge",
   "custom_ip": null,

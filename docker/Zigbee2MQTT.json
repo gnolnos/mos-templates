@@ -70,7 +70,7 @@
   "devices": [
     {
       "name": "Zigbee stick",
-      "path": "/dev/ttyUSB0",
+      "host": "/dev/ttyUSB0",
       "container": "/dev/ttyUSB0"
     }
   ]

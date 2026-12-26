@@ -1,5 +1,5 @@
 {
-  "name": "3DS_QR_Server",
+  "name": "3DSQRServer",
   "repo": "ghcr.io/gnolnos/3ds-qr-server:latest",
   "network": "bridge",
   "custom_ip": null,
