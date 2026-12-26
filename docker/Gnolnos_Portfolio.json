@@ -27,8 +27,8 @@
     {
       "name": "HTTP",
       "protocol": "tcp",
-      "host": "80",
-      "container": "8159"
+      "host": "8159",
+      "container": "80"
     }
   ],
   "variables": [],

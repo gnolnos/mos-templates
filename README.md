@@ -6,7 +6,7 @@ Personal MOS Hub template repository (public). Docker JSON templates in `docker/
 
 22 docker templates.
 
-**Own apps:** 3DS_QR_Server, Gnolnos_Portfolio, Honcho_Aio, Optimisarr, Optimisarr_Sidecar, Piper FastAPI Wrapper, RackPeek, RomM, Unarr, Wyoming Vietnamese ASR
+**Own apps:** 3DSQRServer, Gnolnos_Portfolio, Honcho_Aio, Optimisarr, Optimisarr_Sidecar, Piper FastAPI Wrapper, RackPeek, RomM, Unarr, Wyoming Vietnamese ASR
 
 **Community/3rd-party running apps:** AdGuard Home (202/203), Caddy Modular, Cloudflared Tunnel, Code-server, Go2RTC, Grott, MariaDB, Uptime Kuma, Zigbee2MQTT
 
