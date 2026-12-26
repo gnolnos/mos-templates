@@ -36,6 +36,8 @@ python3 template_bridge.py to-unraid RomM.json -o out \
 
 Copy `out/my-RomM.xml` to the unRAID folder above. It then shows up under **Docker > Add Container > Template**.
 
+Create the container there with **Apply**, not with `docker run`. dockerMan recognises a container as its own by the label `net.unraid.docker.managed=dockerman`, and adds that label plus the `webui` and `icon` labels when it creates one from a template. It then finds the template again by container name and image, so do not rename either by hand. The bridge fills `<Name>`, `<Repository>`, `<WebUI>` and `<Icon>`, and removes copies of those three labels that would override dockerMan's.
+
 ## Options
 
 - `--map`, `--from`, `--to`: translate paths, networks and devices between machines. Copy `machines.example.json` and give the same key (`appdata`, `media`...) the local value on each machine. The longest matching path wins. Anything under `/mnt` that is not in the map is kept and reported.

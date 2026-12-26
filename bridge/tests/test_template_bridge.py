@@ -123,6 +123,26 @@ class RoundTrip(unittest.TestCase):
         self.assertEqual(len(root.findall("Name")), 1)
 
 
+class DockerManLabels(unittest.TestCase):
+    LABELS = [{"key": "net.unraid.docker.managed", "value": "composeman"},
+              {"key": "net.unraid.docker.icon", "value": "https://example.com/i.png"},
+              {"key": "my.label", "value": "yes"}]
+
+    def test_reserved_labels_move_to_the_fields_dockerman_reads(self):
+        xml, _ = bridge.mos_to_unraid({"name": "a", "repo": "r", "labels": self.LABELS})
+        root = ET.fromstring(xml)
+        self.assertEqual([c.get("Target") for c in root.findall("Config")], ["my.label"])
+        self.assertEqual(root.findtext("Icon"), "https://example.com/i.png")
+
+    def test_reserved_labels_do_not_reach_mos(self):
+        configs = "".join(f"<Config Type='Label' Name='l' Target='{item['key']}'>{item['value']}</Config>"
+                          for item in self.LABELS)
+        out, _ = bridge.unraid_to_mos(
+            f"<Container version='2'><Name>a</Name><Repository>r</Repository>{configs}</Container>")
+        self.assertEqual([item["key"] for item in out["labels"]], ["my.label"])
+        self.assertEqual(out["icon"], "https://example.com/i.png")
+
+
 class Cli(unittest.TestCase):
     def test_existing_file_needs_force_and_leaves_backup(self):
         with tempfile.TemporaryDirectory() as folder:

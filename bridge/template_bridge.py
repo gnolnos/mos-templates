@@ -48,6 +48,12 @@ UNRAID_ONLY = ["ExtraNetworks", "TailscaleEnabled"]
 UNRAID_OBSOLETE = {"Networking", "Data", "Environment", "Labels", "PortMap", "Description",
                    "MyMAC", "Memory"}
 
+# dockerMan sets these labels itself when it creates a container from a template
+# (from its own id, <WebUI> and <Icon>). A copy among the template's labels would
+# override them, and a wrong "managed" value makes dockerMan disown the container.
+MANAGED_LABEL = "net.unraid.docker.managed"
+DOCKERMAN_LABELS = {"net.unraid.docker.webui": "web_ui_url", "net.unraid.docker.icon": "icon"}
+
 UNRAID_PATH_MODES = {"rw", "rw,slave", "rw,shared", "ro", "ro,slave", "ro,shared"}
 
 
@@ -245,6 +251,11 @@ def unraid_to_mos(xml_text, mapping=None, name=None, base=None, scrub=False):
             groups["variables"].append({"name": label, "key": target, "value": value or None, **fields})
             continue
         if kind == "Label":
+            if target == MANAGED_LABEL:
+                continue
+            if target in DOCKERMAN_LABELS:
+                out[DOCKERMAN_LABELS[target]] = value or out[DOCKERMAN_LABELS[target]]
+                continue
             if value:
                 groups["labels"].append({"name": label, "key": target, "value": value, **fields})
             else:
@@ -300,6 +311,13 @@ def mos_to_unraid(template, mapping=None, name=None, base=None, scrub=False):
     warn = warnings.append
     if not isinstance(template, dict) or not template.get("repo"):
         raise BridgeError("not a MOS Docker template (no 'repo')")
+    labels = []
+    for item in filter(None, template.get("labels") or []):
+        if item.get("key") in DOCKERMAN_LABELS:
+            field = DOCKERMAN_LABELS[item["key"]]
+            template = {**template, field: item.get("value") or template.get(field)}
+        elif item.get("key") != MANAGED_LABEL:
+            labels.append(item)
     base_root = ET.fromstring(base) if base else None
     # Texts the MOS file may lack, taken from the previous unRAID template.
     base_configs = {(c["Type"], c.get("Target"), c.get("Mode") if c["Type"] == "Port" else ""): c
@@ -352,7 +370,7 @@ def mos_to_unraid(template, mapping=None, name=None, base=None, scrub=False):
                item.get("protocol") or "tcp")
     for item in filter(None, template.get("variables") or []):
         config("Variable", item, item.get("key"), item.get("value"))
-    for item in filter(None, template.get("labels") or []):
+    for item in labels:
         config("Label", item, item.get("key"), item.get("value"))
     for item in filter(None, template.get("devices") or []):
         host = item.get("host")
