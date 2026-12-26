@@ -1,5 +1,5 @@
 {
-  "name": "Gnolnos_Portfolio",
+  "name": "GnolnosPortfolio",
   "repo": "gnolnos/my-portfolio:latest",
   "network": "bridge",
   "custom_ip": null,
